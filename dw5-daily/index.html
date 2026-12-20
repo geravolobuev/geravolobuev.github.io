@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f5f7" />
+    <meta name="description" content="Complete one visual exercise at a time and keep a private library of your results." />
+    <title>DW5 Practice</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230078d4'/%3E%3Cpath d='M18 17h14c10 0 16 5 16 15S42 47 32 47H18V17Zm9 8v14h5c5 0 7-2 7-7s-2-7-7-7h-5Z' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="DW5 Practice home">DW5</a>
+        <div class="progress-copy" aria-live="polite">
+          <span id="exercise-label">Exercise —</span>
+          <span aria-hidden="true">·</span>
+          <span id="progress-label">0 completed</span>
+        </div>
+        <button class="library-button" id="library-button" type="button" aria-haspopup="dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h5A1.5 1.5 0 0 1 12 5.5v5a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 4 10.5v-5Zm8 8a1.5 1.5 0 0 1 1.5-1.5h5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5h-5a1.5 1.5 0 0 1-1.5-1.5v-5ZM14 4h4.5A1.5 1.5 0 0 1 20 5.5V10h-6V4ZM4 14h6v6H5.5A1.5 1.5 0 0 1 4 18.5V14Z"/></svg>
+          <span>Library</span>
+          <span class="count-badge" id="library-count" aria-label="0 completed exercises">0</span>
+        </button>
+      </header>
+
+      <main class="practice" aria-label="Daily exercise workspace">
+        <section class="image-column exercise-column" aria-labelledby="exercise-heading">
+          <h1 id="exercise-heading">Today’s image</h1>
+          <div class="image-frame exercise-frame">
+            <img id="task-image" alt="Current exercise" />
+            <div class="frame-state" id="task-loading" role="status">
+              <span class="spinner" aria-hidden="true"></span>
+              <span>Loading</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="image-column result-column" aria-labelledby="result-heading">
+          <h2 id="result-heading">Result</h2>
+          <div class="image-frame result-frame" id="result-frame">
+            <img id="result-image" alt="Your converted result" hidden />
+            <div class="empty-state" id="result-empty">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg>
+              <span>Your result</span>
+            </div>
+            <div class="frame-state" id="result-loading" role="status" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <span>Preparing image</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="actions" aria-label="Exercise actions">
+          <label class="button button-primary" for="upload-input" id="upload-label">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg>
+            <span>Upload</span>
+          </label>
+          <input id="upload-input" class="visually-hidden" type="file" accept="image/*" />
+          <button class="button button-done" id="done-button" type="button" disabled>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            <span>Done</span>
+          </button>
+          <p class="action-status" id="action-status" aria-live="polite">Upload your finished exercise</p>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="library-dialog" id="library-dialog" aria-labelledby="library-title">
+      <div class="dialog-shell">
+        <header class="dialog-header">
+          <div>
+            <p class="dialog-eyebrow">Your work</p>
+            <h2 id="library-title">Completed exercises</h2>
+          </div>
+          <button class="icon-button" id="close-library" type="button" aria-label="Close library">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </header>
+        <div class="library-grid" id="library-grid"></div>
+        <div class="library-empty" id="library-empty">
+          <div class="empty-library-icon" aria-hidden="true">0</div>
+          <h3>No completed exercises yet</h3>
+          <p>Upload a result and tap Done. It will appear here on this device.</p>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
